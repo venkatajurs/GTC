@@ -101,28 +101,33 @@ function Index() {
             <h1 id="hero-title">Build your next skill.<br /><span>Find your people.</span></h1>
             <p className="hero-description">A student-first meetup for final-years and freshers curious about AI, software, and where their skills can take them. Local by place. Open by nature.</p>
             <div className="hero-actions">
-              <a className="button button-dark" href="#why">Explore the meetup <span aria-hidden="true">↓</span></a>
-              <button
-                className="button button-outline"
-                type="button"
-                onClick={() => setFlyerOpen(true)}
+              <a
+                className="button button-dark"
+                href={REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                View event flyer <span aria-hidden="true">↗</span>
-              </button>
+                Register for event <span aria-hidden="true">↗</span>
+              </a>
+              <a className="button button-outline" href="#why">Explore the meetup <span aria-hidden="true">↓</span></a>
               <span className="hero-note"><span className="tiny-cross" aria-hidden="true">✳</span> For learners, makers & the curious</span>
             </div>
             <div className="hero-footnote"><span className="eyebrow">01 / THE BEGINNING</span><span className="hero-footnote-line" /><span className="eyebrow">GIDDALUR, INDIA</span></div>
           </div>
 
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-caption art-caption--top"><span>COMMUNITY / 001</span><span>AI × TECH</span></div>
-            <div className="orbit orbit--one" />
-            <div className="orbit orbit--two" />
-            <div className="art-core"><span className="core-label">LOCAL<br />ENERGY</span><span className="core-star">✳</span></div>
-            <div className="art-chip art-chip--ai">AI / IDEAS</div>
-            <div className="art-chip art-chip--build">BUILD / SHARE</div>
-            <div className="art-chip art-chip--learn">LEARN ↗</div>
-            <div className="art-caption art-caption--bottom"><span>PEOPLE MAKE<br />THE NETWORK</span><span className="art-coordinate">15°21′N<br />79°05′E</span></div>
+          <div className="hero-flyer-wrap">
+            <button
+              type="button"
+              className="hero-flyer-button"
+              onClick={() => setFlyerOpen(true)}
+              aria-label="Enlarge event flyer"
+            >
+              <img
+                src="/event-flyer.jpg"
+                alt="Campus to Career in the AI Era — Free workshop on Sunday, 27 December 2026, 10:00 AM to 12:00 PM at Sai Chaitanya Degree College, Giddalur"
+                className="hero-flyer-img"
+              />
+            </button>
           </div>
           <a className="scroll-cue" href="#why" aria-label="Scroll to why we're gathering"><span className="scroll-cue-line" /> SCROLL TO EXPLORE</a>
         </section>
