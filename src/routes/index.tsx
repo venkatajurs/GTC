@@ -1,4 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+
+const REGISTRATION_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdfCCzQVTohHHcT2QiRRY9vOVl6B7nkHYaen4ANzZylBmASow/viewform";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,16 +57,28 @@ function InterestAction({ compact = false }: { compact?: boolean }) {
   return (
     <a
       className={compact ? "interest-action interest-action--compact" : "interest-action"}
-      href="#interest"
-      aria-label="See how to join the interest list"
+      href={REGISTRATION_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Register for event (opens Google Form in a new tab)"
     >
-      <span>{compact ? "Interest list" : "Join the interest list"}</span>
+      <span>Register for event</span>
       <span className="action-arrow" aria-hidden="true">↗</span>
     </a>
   );
 }
 
 function Index() {
+  const [flyerOpen, setFlyerOpen] = useState(false);
+
+  useEffect(() => {
+    if (!flyerOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setFlyerOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [flyerOpen]);
   return (
     <div className="site-shell">
       <header className="site-header">
@@ -86,6 +102,13 @@ function Index() {
             <p className="hero-description">A student-first meetup for final-years and freshers curious about AI, software, and where their skills can take them. Local by place. Open by nature.</p>
             <div className="hero-actions">
               <a className="button button-dark" href="#why">Explore the meetup <span aria-hidden="true">↓</span></a>
+              <button
+                className="button button-outline"
+                type="button"
+                onClick={() => setFlyerOpen(true)}
+              >
+                View event flyer <span aria-hidden="true">↗</span>
+              </button>
               <span className="hero-note"><span className="tiny-cross" aria-hidden="true">✳</span> For learners, makers & the curious</span>
             </div>
             <div className="hero-footnote"><span className="eyebrow">01 / THE BEGINNING</span><span className="hero-footnote-line" /><span className="eyebrow">GIDDALUR, INDIA</span></div>
@@ -161,9 +184,16 @@ function Index() {
             <div className="interest-mark" aria-hidden="true">✳</div>
             <p className="eyebrow">THE FIRST MEETUP STARTS WITH YOU</p>
             <h2 id="interest-title">Make room for<br /><em>what’s next.</em></h2>
-            <p className="interest-copy">We’re putting together the interest list for our first student-focused meetup in Giddalur.</p>
-            <button className="button button-pending" type="button" disabled>Google Form link coming soon <span aria-hidden="true">↗</span></button>
-            <p className="interest-note">Date, venue, and the sign-up form will be shared once confirmed. Joining the interest list won’t reserve a seat.</p>
+            <p className="interest-copy">Join our first free student-focused workshop — Campus to Career in the AI Era — in Giddalur.</p>
+            <a
+              className="button button-dark button-register"
+              href={REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Register for event <span aria-hidden="true">↗</span>
+            </a>
+            <p className="interest-note">Sunday, 27 Dec 2026 · 10:00 AM–12:00 PM · Sai Chaitanya Degree College, Giddalur · Free entry.</p>
           </div>
         </section>
       </main>
@@ -173,6 +203,47 @@ function Index() {
         <span>AN OPEN INVITATION TO BUILD TOGETHER.</span>
         <a href="#top" className="back-top">BACK TO TOP ↑</a>
       </footer>
+
+      {flyerOpen && (
+        <div
+          className="flyer-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="flyer-modal-title"
+          onClick={() => setFlyerOpen(false)}
+        >
+          <div className="flyer-modal" onClick={(event) => event.stopPropagation()}>
+            <div className="flyer-modal-bar">
+              <span id="flyer-modal-title" className="eyebrow">EVENT FLYER · CAMPUS TO CAREER IN THE AI ERA</span>
+              <button
+                type="button"
+                className="flyer-modal-close"
+                aria-label="Close event flyer"
+                onClick={() => setFlyerOpen(false)}
+              >
+                ✕
+              </button>
+            </div>
+            <div className="flyer-modal-body">
+              <img
+                src="/event-flyer.jpg"
+                alt="Campus to Career in the AI Era — Free workshop on Sunday, 27 December 2026, 10:00 AM to 12:00 PM at Sai Chaitanya Degree College, Giddalur"
+                className="flyer-modal-image"
+              />
+            </div>
+            <div className="flyer-modal-footer">
+              <a
+                className="button button-dark"
+                href={REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Register for event <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

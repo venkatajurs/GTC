@@ -200,6 +200,9 @@
 .button-dark { color: var(--primary-foreground); background: var(--foreground); transition: transform .2s ease, background .2s ease; }
 .button-dark:hover { background: var(--primary); transform: translateY(-2px); }
 .button-dark span { font-size: 1.05rem; }
+.button-outline { color: var(--foreground); background: transparent; border: 1px solid color-mix(in oklab, var(--foreground) 25%, transparent); cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.button-outline:hover { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 6%, transparent); transform: translateY(-2px); }
+.button-outline span { font-size: 1rem; color: var(--primary); }
 .hero-note { display: inline-flex; align-items: center; gap: .55rem; font-size: .73rem; font-weight: 500; color: var(--muted-foreground); }
 .tiny-cross { color: var(--primary); font-size: 1rem; }
 .hero-footnote { display: flex; align-items: center; gap: 1rem; margin-top: 5.1rem; max-width: 440px; color: var(--muted-foreground); }
@@ -292,9 +295,16 @@
 .interest-card h2 { position: relative; z-index: 1; font-size: clamp(3.3rem, 6.5vw, 6.1rem); line-height: .96; margin: 0; }
 .interest-card h2 em { color: var(--primary); }
 .interest-copy { max-width: 470px; margin: 1.25rem auto 1.5rem; font-size: .92rem; line-height: 1.7; }
-.button-pending { position: relative; z-index: 1; color: var(--primary-foreground); background: var(--foreground); cursor: not-allowed; opacity: .9; }
-.button-pending:disabled { opacity: .9; }
-.button-pending span { color: var(--accent); }
+.button-register { position: relative; z-index: 1; }
+.button-register span { color: var(--accent); }
+.flyer-modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1.25rem; background: color-mix(in oklab, var(--foreground) 76%, transparent); backdrop-filter: blur(6px); animation: rise-in .18s ease-out; }
+.flyer-modal { width: min(100%, 540px); max-height: 92dvh; display: flex; flex-direction: column; gap: .85rem; padding: 1rem; border-radius: 1rem; background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); box-shadow: 0 24px 60px color-mix(in oklab, var(--foreground) 35%, transparent); }
+.flyer-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.flyer-modal-close { width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--foreground); font-size: .9rem; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.flyer-modal-close:hover { background: var(--muted); border-color: var(--foreground); }
+.flyer-modal-body { overflow: auto; display: flex; justify-content: center; border-radius: .65rem; background: var(--foreground); }
+.flyer-modal-image { display: block; width: 100%; height: auto; max-height: 70dvh; object-fit: contain; }
+.flyer-modal-footer { display: flex; justify-content: center; }
 .interest-note { max-width: 480px; margin: 1rem auto 0; font-size: .68rem; line-height: 1.6; color: color-mix(in oklab, var(--foreground) 70%, transparent); }
 .site-footer { min-height: 90px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted-foreground); font: 500 .53rem/1.4 var(--font-label); letter-spacing: .07em; }
 .footer-wordmark { color: var(--foreground); font: 600 .65rem/1 var(--font-heading); letter-spacing: .02em; text-decoration: none; }
